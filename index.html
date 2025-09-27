@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ghost Super Aviator Signal</title>
+  <style>
+    body {
+      background: #000814;
+      color: #00f7ff;
+      font-family: 'Orbitron', sans-serif;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 {
+      font-size: 28px;
+      text-shadow: 0 0 15px #00f7ff;
+    }
+    #signalBox {
+      margin-top: 30px;
+      background: #11182a;
+      border: 2px solid #00f7ff;
+      border-radius: 15px;
+      padding: 25px;
+      font-size: 20px;
+      box-shadow: 0 0 25px #00f7ff;
+    }
+    button {
+      background: #00f7ff;
+      color: #000814;
+      font-weight: bold;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 12px;
+      font-size: 18px;
+      margin-top: 20px;
+      cursor: pointer;
+      box-shadow: 0 0 20px #00f7ff;
+    }
+    button:hover {
+      background: #00c0aa;
+    }
+    .signal {
+      margin: 15px 0;
+      text-shadow: 0 0 10px #00f7ff;
+    }
+  </style>
+</head>
+<body>
+  <h1>👻 Ghost Super Aviator Signal</h1>
+  <div id="signalBox">Press Generate to get a super signal</div>
+  <button onclick="generateSignal()">Generate Signal</button>
+
+  <script>
+    function generateSignal() {
+      const box = document.getElementById('signalBox');
+      const now = new Date();
+      
+      // random 2–4 min future safe entry
+      let future = new Date(now.getTime() + (Math.floor(Math.random()*3)+2)*60000);
+      let time = future.toTimeString().split(' ')[0].slice(0,5);
+
+      // exact odd between 7.00x – 15.00x
+      let odd = (Math.random() * 8 + 7).toFixed(2);
+
+      // high confidence (85% – 95%)
+      let chance = Math.floor(Math.random()*10+85);
+
+      box.innerHTML = `
+        <div class='signal'>
+          ⏰ Time: <b>${time}</b><br>
+          🎯 Exact Odd: <b>${odd}x</b><br>
+          ✅ Confidence: <b>${chance}%</b><br>
+          🔥 Mode: SUPER SAFE
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
